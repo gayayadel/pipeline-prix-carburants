@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: Lint
+        run: |
+          ruff check src tests
+          ruff format --check src tests
+      # Inclut un test d'intégration qui exécute `dbt build` (modèles + tests de données)
+      # sur un petit fichier XML de référence.
+      - name: Tests
+        run: pytest -q
+      - name: dbt parse
+        working-directory: dbt
+        run: dbt parse --profiles-dir .

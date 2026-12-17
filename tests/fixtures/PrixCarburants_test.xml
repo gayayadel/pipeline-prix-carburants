@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="yes"?>
+<pdv_liste>
+  <pdv id="1000001" latitude="4620100" longitude="519800" cp="01000" pop="R">
+    <adresse>596 AVENUE DE TREVOUX</adresse>
+    <ville>SAINT-DENIS-L&#xE8;S-BOURG</ville>
+    <horaires automate-24-24="1"/>
+    <services>
+      <service>Station de gonflage</service>
+      <service>Lavage automatique</service>
+    </services>
+    <prix nom="Gazole" id="1" maj="2025-01-02T00:37:00" valeur="1.707"/>
+    <prix nom="Gazole" id="1" maj="2025-01-03T08:00:00" valeur="1.725"/>
+    <prix nom="Gazole" id="1" maj="2025-01-03T18:00:00" valeur="1.719"/>
+    <prix nom="Gazole" id="1" maj="2025-01-06T00:37:00" valeur="1.699"/>
+    <prix nom="SP98" id="6" maj="2025-01-02T00:37:00" valeur="1899"/>
+    <prix nom="SP98" id="6" maj="2025-01-04T00:37:00" valeur="9.999"/>
+    <rupture id="6" nom="SP98" debut="2025-01-05T10:00:00" fin="2025-01-06T09:00:00" type="temporaire"/>
+  </pdv>
+  <pdv id="2000001" latitude="4300000" longitude="550000" cp="20167" pop="A">
+    <adresse>AIRE DE SERVICE</adresse>
+    <ville>AJACCIO</ville>
+    <horaires automate-24-24=""/>
+    <services/>
+    <prix nom="Gazole" id="1" maj="2025-01-02T06:00:00" valeur="1.899"/>
+    <prix nom="E85" id="3" maj="2025-01-02T06:00:00" valeur="0.899"/>
+  </pdv>
+  <pdv id="3000001" latitude="" longitude="" cp="97400" pop="R">
+    <adresse>RUE SANS COORDONNEES</adresse>
+    <ville>SAINT-DENIS</ville>
+  </pdv>
+</pdv_liste>

@@ -1,0 +1,7 @@
+version: 2
+models:
+  - name: int_prix_intervalles
+    description: "Intervalles de validité de chaque prix, sans chevauchement par station et carburant."
+    columns:
+      - name: valide_jusqu_a
+        tests: [not_null]

@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: dim_stations
+    description: "Dimension points de vente enrichie du département et de la région."
+    columns:
+      - name: station_id
+        tests: [unique, not_null]
+      - name: nom_region
+        description: "Null pour les codes postaux non rattachables (rare)."
+
+  - name: fct_prix_journalier
+    description: "Prix en vigueur en fin de journée, par station et carburant."
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [jour, station_id, carburant]
+    columns:
+      - name: station_id
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_stations')
+                field: station_id
+      - name: prix_litre
+        tests:
+          - not_null
+          - between:
+              arguments:
+                min_value: 0.4
+                max_value: 3.0
+
+  - name: mart_prix_national_jour
+    description: "Statistiques nationales quotidiennes par carburant."
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [jour, carburant]
+
+  - name: mart_prix_departement_mois
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [mois, code_departement, carburant]
+
+  - name: mart_prime_autoroute
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [mois, carburant]
+
+  - name: mart_rythme_changements
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [jour_semaine, heure]
+
+  - name: mart_ruptures_jour
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [jour, carburant]
+    columns:
+      - name: pct_en_rupture
+        tests:
+          - between:
+              arguments:
+                min_value: 0
+                max_value: 100

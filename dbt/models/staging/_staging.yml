@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_prix
+    description: "Relevés de prix dédupliqués, avec indicateur de valeur aberrante."
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [station_id, carburant, maj]
+    columns:
+      - name: carburant
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Gazole, SP95, SP98, E10, E85, GPLc]
+      - name: prix_litre
+        tests: [not_null]
+
+  - name: stg_stations
+    description: "Référentiel des points de vente (dernière version connue)."
+    columns:
+      - name: station_id
+        tests: [unique, not_null]
+      - name: type_route
+        tests:
+          - accepted_values:
+              arguments:
+                values: [route, autoroute]
+
+  - name: stg_ruptures
+    tests:
+      - unique_combination:
+          arguments:
+            columns: [station_id, carburant, debut]

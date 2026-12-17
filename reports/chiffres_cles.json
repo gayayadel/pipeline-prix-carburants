@@ -1,0 +1,15 @@
+{
+  "periode": [
+    "2024-01-01",
+    "2026-12-16"
+  ],
+  "releves_de_prix": 15125210,
+  "releves_aberrants_exclus": 230,
+  "stations": 15106,
+  "lignes_fct_prix_journalier": 33824382,
+  "surcout_autoroute_moyen_eur_litre": {
+    "Gazole": 0.16,
+    "SP98": 0.16,
+    "E10": 0.163
+  }
+}

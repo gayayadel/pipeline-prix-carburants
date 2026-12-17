@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Fichiers Parquet produits par `carburants.extract` à partir des XML officiels."
+    tables:
+      - name: prix
+        config:
+          external_location: "read_parquet('{{ env_var('BRONZE_DIR', '../data/bronze') }}/prix/*.parquet')"
+      - name: stations
+        config:
+          external_location: "read_parquet('{{ env_var('BRONZE_DIR', '../data/bronze') }}/stations/*.parquet')"
+      - name: ruptures
+        config:
+          external_location: "read_parquet('{{ env_var('BRONZE_DIR', '../data/bronze') }}/ruptures/*.parquet')"

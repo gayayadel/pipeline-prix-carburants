@@ -1,0 +1,11 @@
+version: 2
+seeds:
+  - name: departements
+    description: "Référentiel des départements et régions (geo.api.gouv.fr)."
+    config:
+      column_types:
+        code_departement: varchar
+        code_region: varchar
+    columns:
+      - name: code_departement
+        tests: [unique, not_null]
